@@ -562,6 +562,17 @@
       "tier": "ecommerce",
       "persist_viewing": true,
       "calm_sample_end": true
+    },
+    "chase-beautyline": {
+      "name": "Chase Beautyline & Cosmetics",
+      "status": "showcase",
+      "paid_percent": 0,
+      "unlock_stage": 0,
+      "created_at": "2026-11-28T18:30:00Z",
+      "owner_wa": "256702383220",
+      "tier": "ecommerce",
+      "persist_viewing": true,
+      "calm_sample_end": true
     }
   }
 };
