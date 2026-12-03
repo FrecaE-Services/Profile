@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# This file lives at /Profile/robots.txt on the GitHub Pages project site.
+# Search engines look for robots.txt at the domain root
+# (https://frecae-services.github.io/robots.txt), so submit the sitemap
+# in Google Search Console as well.
+
+Sitemap: https://frecae-services.github.io/Profile/sitemap.xml
