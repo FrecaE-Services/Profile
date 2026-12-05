@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FRECA E-SERVICES | Your Business’s Health Center</title>
-  <meta name="description" content="FRECA E-SERVICES builds Interactive WhatsApp Repliers, shopping websites, and business tools for Ugandan businesses. Clear UGX prices, two website-management choices, and a screenshot-first 50/50 WhatsApp workflow with flexible Mobile Money installments. We serve businesses in Kampala and work remotely.">
+  <meta name="description" content="Freca E-Services was founded by Fredrick Mugambe and serves businesses across Uganda with websites, online stores, video ads, and business tools.">
   <meta name="robots" content="index, follow">
   <meta name="author" content="FRECA E-SERVICES">
   <meta property="og:title" content="FRECA E-SERVICES | Your Business’s Health Center">
-  <meta property="og:description" content="Interactive WhatsApp Repliers and shopping websites with clear UGX prices. We can manage the site for you, or you can run a private Owner Admin Dashboard. Screenshot-first 50/50 delivery, plus flexible Mobile Money installments after the live preview.">
+  <meta property="og:description" content="Freca E-Services was founded by Fredrick Mugambe and serves businesses across Uganda with websites, online stores, video ads, and business tools.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_UG">
   <meta property="og:url" content="https://frecae-services.github.io/Profile/">
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="Freca E-Services">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="FRECA E-SERVICES | Your Business’s Health Center">
-  <meta name="twitter:description" content="Interactive WhatsApp Repliers and shopping websites with clear UGX prices. We can manage the site for you, or you can run a private Owner Admin Dashboard. Screenshot-first 50/50 delivery, plus flexible Mobile Money installments after the live preview.">
+  <meta name="twitter:description" content="Freca E-Services was founded by Fredrick Mugambe and serves businesses across Uganda with websites, online stores, video ads, and business tools.">
   <meta name="twitter:image" content="https://frecae-services.github.io/Profile/assets/og-image.png">
   <link rel="canonical" href="https://frecae-services.github.io/Profile/">
   <meta name="google-site-verification" content="1Myjehn8OgdIFJpzBMTjypGPRQCOxWWMotp0OVG-B7M" />
@@ -29,20 +29,59 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "ProfessionalService"],
-    "name": "Freca E-Services",
-    "url": "https://frecae-services.github.io/Profile/",
-    "telephone": "+256726978988",
-    "email": "fredrickstads@gmail.com",
-    "image": "https://frecae-services.github.io/Profile/assets/og-image.png",
-    "logo": "https://frecae-services.github.io/Profile/assets/freca-logo-round.png",
-    "areaServed": {
-      "@type": "City",
-      "name": "Kampala",
-      "containedInPlace": { "@type": "Country", "name": "Uganda" }
-    },
-    "sameAs": [
-      "https://www.facebook.com/profile.php?id=61597221171291"
+    "@graph": [
+      {
+        "@type": ["LocalBusiness", "ProfessionalService"],
+        "@id": "https://frecae-services.github.io/Profile/#organization",
+        "name": "Freca E-Services",
+        "url": "https://frecae-services.github.io/Profile/",
+        "description": "Freca E-Services was founded by Fredrick Mugambe (Ekkah), a Ugandan business analyst and software developer. The name Freca comes from Fredrick and Ekkah. He helps businesses across Uganda grow with digital solutions, from business websites and online stores to video ads and smart business tools.",
+        "telephone": "+256726978988",
+        "email": "fredrickstads@gmail.com",
+        "image": "https://frecae-services.github.io/Profile/assets/og-image.png",
+        "logo": "https://frecae-services.github.io/Profile/assets/freca-logo-round.png",
+        "areaServed": {
+          "@type": "Country",
+          "name": "Uganda"
+        },
+        "founder": {
+          "@type": "Person",
+          "@id": "https://frecae-services.github.io/Profile/#fredrick-mugambe",
+          "name": "Fredrick Mugambe",
+          "alternateName": ["Fredrick Ekkah", "Ekkah"],
+          "jobTitle": "Business Analyst and Software Developer",
+          "nationality": {
+            "@type": "Country",
+            "name": "Uganda"
+          },
+          "worksFor": {
+            "@type": "Organization",
+            "@id": "https://frecae-services.github.io/Profile/#organization",
+            "name": "Freca E-Services"
+          }
+        },
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=61597221171291"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://frecae-services.github.io/Profile/#fredrick-mugambe",
+        "name": "Fredrick Mugambe",
+        "alternateName": ["Fredrick Ekkah", "Ekkah"],
+        "jobTitle": "Business Analyst and Software Developer",
+        "nationality": {
+          "@type": "Country",
+          "name": "Uganda"
+        },
+        "worksFor": {
+          "@type": "Organization",
+          "@id": "https://frecae-services.github.io/Profile/#organization",
+          "name": "Freca E-Services",
+          "url": "https://frecae-services.github.io/Profile/"
+        },
+        "url": "https://frecae-services.github.io/Profile/#founder"
+      }
     ]
   }
   </script>
@@ -691,6 +730,25 @@
     .about-text {
       color: var(--gray-600);
       margin-bottom: 1.15rem;
+      line-height: 1.75;
+    }
+
+    /* FOUNDER */
+    .founder { background: white; padding-top: 0.5rem; }
+    .founder-card {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+      background: var(--off-white);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius-xl);
+      padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 4vw, 2.75rem);
+      box-shadow: var(--shadow);
+    }
+    .founder-card .section-title { margin-bottom: 0.85rem; }
+    .founder-text {
+      color: var(--gray-600);
+      font-size: 1.05rem;
       line-height: 1.75;
     }
     
@@ -1858,6 +1916,17 @@
               <a href="#packages" class="btn btn-secondary">View Quick-Start Packages</a>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUNDER -->
+    <section id="founder" class="founder section" aria-labelledby="founder-heading">
+      <div class="container">
+        <div class="founder-card reveal">
+          <span class="section-label">About the founder</span>
+          <h2 id="founder-heading" class="section-title">Founded by Fredrick Mugambe</h2>
+          <p class="founder-text">Freca E-Services was founded by Fredrick Mugambe (Ekkah), a Ugandan business analyst and software developer. The name Freca comes from Fredrick and Ekkah. He helps businesses across Uganda grow with digital solutions, from business websites and online stores to video ads and smart business tools.</p>
         </div>
       </div>
     </section>
