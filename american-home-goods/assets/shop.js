@@ -38,14 +38,25 @@
     });
   }
 
+  function sorted(list) {
+    const v = ($("#sort") || {}).value || "";
+    const price = (p) => (p.price == null ? Infinity : Number(p.price));
+    const out = list.slice();
+    if (v === "low") out.sort((a, b) => price(a) - price(b));
+    else if (v === "high") out.sort((a, b) => (b.price == null ? -1 : b.price) - (a.price == null ? -1 : a.price));
+    else if (v === "az") out.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+    /* sold-out items go to the end so buyers see what they can order first */
+    return out.sort((a, b) => (a.in_stock === false) - (b.in_stock === false));
+  }
   function render() {
-    const list = visible();
+    const list = sorted(visible());
+    const cnt = $("#count"); if (cnt) cnt.textContent = list.length + " product" + (list.length === 1 ? "" : "s");
     const grid = $("#grid");
     if (!list.length) { grid.innerHTML = `<p class="empty">No products match that search. Try another word, or browse a category.</p>`; return; }
     grid.innerHTML = list.map((p) => `
       <article class="card${p.in_stock === false ? " out" : ""}" data-id="${esc(p.id)}">
         <div class="thumb" data-open="${esc(p.id)}">
-          <img src="${esc(S.img((p.images || [])[0]))}" alt="${esc(p.name)}" loading="lazy">
+          <img src="${esc(S.img((p.images || [])[0]))}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
           ${p.condition ? `<span class="badge ${p.condition === "Brand New" ? "new" : ""}">${esc(p.condition)}</span>` : ""}
           ${p.in_stock === false ? `<span class="stockout">Out of stock</span>` : ""}
         </div>
@@ -120,6 +131,7 @@
   $("#catGrid").addEventListener("click", (e) => { const a = e.target.closest("[data-cat]"); if (a) setCat(a.dataset.cat); });
   $("#grid").addEventListener("click", (e) => { const o = e.target.closest("[data-open]"); if (o) openProduct(o.dataset.open); });
   $("#q").addEventListener("input", render);
+  if ($("#sort")) $("#sort").addEventListener("change", render);
   $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") closeProduct(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeProduct(); });
   function bootHash() { const h = decodeURIComponent(location.hash || ""); if (h.startsWith("#product-")) openProduct(h.slice(9)); }

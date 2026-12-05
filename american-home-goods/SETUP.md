@@ -1,7 +1,7 @@
 # American Home Goods: online shop (self-managed)
 
 Shop: `<site>/`   Admin: `<site>/admin/`
-Today: https://frecae-services.github.io/Profile/american-home-goods/ · Later: https://americanhomegoods.com/
+Today: https://frecae-services.github.io/Profile/american-home-goods/ (admin: /admin/) · Later: https://americanhomegoods.com/
 
 ## How it fits together
 - **Shop** (`index.html`, `assets/shop.js`): products, categories, search, product pages (`#product-<id>` links you can share), and WhatsApp ordering to the number in Shop info (default 256751148170).
@@ -19,8 +19,15 @@ Today: https://frecae-services.github.io/Profile/american-home-goods/ · Later: 
 
 Until step 5, the shop shows the starting products from `assets/seed.json` (read only) and the admin says the database is not connected.
 
-## Admin login
-Email `admin@americanhomegoods.com`. The password is kept privately by Freca E-Services.
+## Admin logins
+- `gamkousa@gmail.com`: the shop owner's login (handed over once the balance is paid).
+- `admin@americanhomegoods.com`: Freca E-Services support login.
+Both are listed in `ahg_is_admin()` (database) and `ADMIN_EMAILS` (assets/config.js). Passwords are kept privately by Freca E-Services.
+
+## Where the data lives (since 5 Dec 2026)
+The tables live in the Freca Supabase project `ztmmsfrpkuldqmwghhoe` (shared, every table is prefixed `ahg_`, and only the two
+admin emails can write). The first project (`mhbydjbpbeilkrbpuipq`) stopped answering, so the shop now also falls back to
+`assets/seed.json` automatically if the database cannot be reached: buyers always see products.
 
 ## Keep-alive
 Supabase free projects pause after about 7 days with no visits. Normal shop traffic keeps it awake.

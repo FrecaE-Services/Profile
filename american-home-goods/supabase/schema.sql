@@ -1,11 +1,10 @@
 -- American Home Goods online shop: database setup (Supabase / Postgres).
 -- Tables are prefixed ahg_ so this also works inside a shared Supabase project.
--- Change the admin email in ahg_is_admin() if the admin login email changes
--- (it must match ADMIN_EMAIL in assets/config.js).
+-- Admin logins are listed in ahg_is_admin(). They must match ADMIN_EMAILS in assets/config.js.
 
 create or replace function public.ahg_is_admin() returns boolean
 language sql stable set search_path = '' as $$
-  select coalesce(lower(auth.jwt()->>'email'),'') = 'admin@americanhomegoods.com'
+  select coalesce(lower(auth.jwt()->>'email'),'') in ('admin@americanhomegoods.com','gamkousa@gmail.com')
 $$;
 
 create table if not exists public.ahg_categories(
@@ -42,17 +41,28 @@ alter table public.ahg_products   enable row level security;
 alter table public.ahg_settings   enable row level security;
 
 -- Anyone can read what is not hidden. Only the admin sees hidden rows and can write.
-create policy ahg_cat_read  on public.ahg_categories for select to anon, authenticated using (not hidden or (select public.ahg_is_admin()));
+drop policy if exists ahg_cat_read on public.ahg_categories;
+create policy ahg_cat_read on public.ahg_categories for select to anon, authenticated using (not hidden or (select public.ahg_is_admin()));
+drop policy if exists ahg_prod_read on public.ahg_products;
 create policy ahg_prod_read on public.ahg_products   for select to anon, authenticated using (not hidden or (select public.ahg_is_admin()));
-create policy ahg_set_read  on public.ahg_settings   for select to anon, authenticated using (true);
+drop policy if exists ahg_set_read on public.ahg_settings;
+create policy ahg_set_read on public.ahg_settings   for select to anon, authenticated using (true);
 
+drop policy if exists ahg_cat_ins on public.ahg_categories;
 create policy ahg_cat_ins on public.ahg_categories for insert to authenticated with check ((select public.ahg_is_admin()));
+drop policy if exists ahg_cat_upd on public.ahg_categories;
 create policy ahg_cat_upd on public.ahg_categories for update to authenticated using ((select public.ahg_is_admin())) with check ((select public.ahg_is_admin()));
+drop policy if exists ahg_cat_del on public.ahg_categories;
 create policy ahg_cat_del on public.ahg_categories for delete to authenticated using ((select public.ahg_is_admin()));
+drop policy if exists ahg_prod_ins on public.ahg_products;
 create policy ahg_prod_ins on public.ahg_products for insert to authenticated with check ((select public.ahg_is_admin()));
+drop policy if exists ahg_prod_upd on public.ahg_products;
 create policy ahg_prod_upd on public.ahg_products for update to authenticated using ((select public.ahg_is_admin())) with check ((select public.ahg_is_admin()));
+drop policy if exists ahg_prod_del on public.ahg_products;
 create policy ahg_prod_del on public.ahg_products for delete to authenticated using ((select public.ahg_is_admin()));
+drop policy if exists ahg_set_ins on public.ahg_settings;
 create policy ahg_set_ins on public.ahg_settings for insert to authenticated with check ((select public.ahg_is_admin()));
+drop policy if exists ahg_set_upd on public.ahg_settings;
 create policy ahg_set_upd on public.ahg_settings for update to authenticated using ((select public.ahg_is_admin())) with check ((select public.ahg_is_admin()));
 
 revoke all on public.ahg_categories, public.ahg_products, public.ahg_settings from anon;

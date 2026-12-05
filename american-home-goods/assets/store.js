@@ -14,6 +14,9 @@
   })();
   const bySort = (a, b) => (a.sort || 0) - (b.sort || 0) || String(a.name).localeCompare(String(b.name));
   const chk = (r) => { if (r.error) throw new Error(r.error.message); return r.data; };
+  /* Give the database 9 seconds; on the shop page, fall back to the starting products if it is unreachable. */
+  const timed = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("The shop database is taking too long. Check your internet and try again.")), ms || 9000))]);
+  const ADMINS = (C.ADMIN_EMAILS || (C.ADMIN_EMAIL ? [C.ADMIN_EMAIL] : [])).map((e) => String(e).toLowerCase());
 
   let sb = null;
   async function client() {
@@ -21,7 +24,7 @@
     if (!window.supabase) {
       await new Promise((res, rej) => {
         const s = document.createElement("script");
-        s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+        s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js";
         s.onload = res; s.onerror = () => rej(new Error("Could not load. Check your internet and refresh."));
         document.head.appendChild(s);
       });
@@ -46,12 +49,15 @@
 
   const API = {
     mode: LIVE ? "live" : DEMO ? "demo" : "static",
+    offline: false,
+    isAdmin(email) { return !ADMINS.length || ADMINS.indexOf(String(email || "").toLowerCase()) >= 0; },
+    adminEmails: ADMINS,
     ROOT, DEFAULTS: Object.assign({}, D),
     img(u) { if (!u) return ""; return /^(https?:|data:|blob:)/.test(u) ? u : ROOT + String(u).replace(/^\.?\//, ""); },
     async settings() {
       if (LIVE) {
         const s = await client();
-        const d = chk(await s.from(T.s).select("value").eq("key", "site").maybeSingle());
+        const d = chk(await timed(s.from(T.s).select("value").eq("key", "site").maybeSingle()));
         return Object.assign({}, D, (d && d.value) || {});
       }
       if (DEMO) return Object.assign({}, D, (await demoDb()).settings);
@@ -59,18 +65,22 @@
     },
     async categories(all) {
       let list;
-      if (LIVE) { const s = await client(); list = chk(await s.from(T.c).select("*").order("sort")); }
-      else list = DEMO ? (await demoDb()).categories : (await seed()).categories;
+      if (LIVE) {
+        try { const s = await client(); list = chk(await timed(s.from(T.c).select("*").order("sort"))); }
+        catch (e) { if (all) throw e; API.offline = true; list = (await seed()).categories; }
+      } else list = DEMO ? (await demoDb()).categories : (await seed()).categories;
       list = list.slice().sort(bySort);
       return all ? list : list.filter((c) => !c.hidden);
     },
     async products(all) {
       let list;
       if (LIVE) {
-        const s = await client();
-        let q = s.from(T.p).select("*").order("sort");
-        if (!all) q = q.eq("hidden", false);
-        list = chk(await q);
+        try {
+          const s = await client();
+          let q = s.from(T.p).select("*").order("sort");
+          if (!all) q = q.eq("hidden", false);
+          list = chk(await timed(q));
+        } catch (e) { if (all) throw e; API.offline = true; list = (await seed()).products; }
       } else list = DEMO ? (await demoDb()).products : (await seed()).products;
       list = list.slice().sort(bySort);
       return all ? list : list.filter((p) => !p.hidden);
@@ -83,12 +93,12 @@
     async signIn(email, password) {
       if (LIVE) {
         const s = await client();
-        const r = await s.auth.signInWithPassword({ email, password });
+        const r = await timed(s.auth.signInWithPassword({ email, password }), 15000);
         if (r.error) throw new Error(r.error.message);
         return r.data.session;
       }
       if (DEMO) {
-        if (!password || email.toLowerCase() !== String(C.ADMIN_EMAIL).toLowerCase()) throw new Error("Invalid login credentials");
+        if (!password || !API.isAdmin(email)) throw new Error("Invalid login credentials");
         const db = await demoDb(); db.session = { user: { email } }; demoSave(db); return db.session;
       }
       throw new Error("The shop database is not connected yet.");

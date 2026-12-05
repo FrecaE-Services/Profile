@@ -10,10 +10,22 @@
 <meta property="og:description" content="Audio & DJ, musical instruments, carpentry machines and generators in Katwe, Kampala. Order on WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_UG">
-<meta property="og:image" content="assets/og-image.jpg">
+<link rel="canonical" href="https://frecae-services.github.io/Profile/american-home-goods/">
+<meta property="og:url" content="https://frecae-services.github.io/Profile/american-home-goods/">
+<meta property="og:site_name" content="American Home Goods (U) Ltd">
+<meta property="og:image" content="https://frecae-services.github.io/Profile/american-home-goods/assets/og-image.jpg">
+<meta property="og:image:secure_url" content="https://frecae-services.github.io/Profile/american-home-goods/assets/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="American Home Goods Uganda Ltd logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="American Home Goods | Katwe, Kampala">
+<meta name="twitter:description" content="Audio & DJ, musical instruments, carpentry machines and generators. Order on WhatsApp +256 751 148170.">
+<meta name="twitter:image" content="https://frecae-services.github.io/Profile/american-home-goods/assets/og-image.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Store","name":"American Home Goods (U) Ltd","url":"https://frecae-services.github.io/Profile/american-home-goods/","image":"https://frecae-services.github.io/Profile/american-home-goods/assets/og-image.jpg","logo":"https://frecae-services.github.io/Profile/american-home-goods/assets/logo.png","telephone":"+256751148170","priceRange":"UGX","address":{"@type":"PostalAddress","streetAddress":"Plot 1040 Katwe-Kibuye Road, Banadda House","addressLocality":"Kampala","addressCountry":"UG"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"17:00"}]}
+</script>
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -176,11 +188,15 @@ body.modal-open .modal{display:flex}
 .sheet-actions{display:flex;flex-direction:column;gap:.5rem}
 @media(min-width:560px){.sheet-actions{flex-direction:row}.sheet-actions .btn{flex:1}}
 .announce[hidden]{display:none}
-.stockout{position:absolute;top:.6rem;right:.6rem;background:var(--brick);color:#fff;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.28rem .55rem}
+.stockout{position:absolute;bottom:.6rem;left:.6rem;background:var(--brick);color:#fff;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.28rem .55rem}
 .card.out .thumb img{opacity:.55;filter:grayscale(.4)}
 .out-note{display:inline-block;background:#fbe9e7;color:var(--brick-deep);border-radius:999px;padding:.2rem .6rem;font-size:.78rem;font-weight:700;margin:0 0 .5rem .3rem}
 .loading{grid-column:1/-1;text-align:center;padding:2.5rem 1rem;color:var(--muted)}
 .share{background:none;border:0;color:var(--navy);font-weight:600;text-decoration:underline;cursor:pointer;padding:.4rem 0;font-size:.9rem}
+.sortbar{display:flex;align-items:center;gap:.5rem;margin:-.2rem 0 1rem}
+.sortbar .count{flex:1;color:var(--muted);font-size:.9rem}
+.sortlbl{font-size:.85rem;color:var(--muted);font-weight:600}
+#sort{font:inherit;font-size:.92rem;padding:.45rem .7rem;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -246,7 +262,9 @@ body.modal-open .modal{display:flex}
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input type="search" id="q" placeholder="Search speakers, keyboards, generators…" aria-label="Search products">
     </div>
+    <div class="sortbar"><span id="count" class="count"></span><label class="sortlbl" for="sort">Sort</label><select id="sort" aria-label="Sort products"><option value="">Recommended</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="az">Name: A to Z</option></select></div>
     <div class="grid" id="grid"><p class="loading">Loading products…</p></div>
+    <noscript><p class="empty">Please turn on JavaScript to see the products, or message us on WhatsApp: <a href="https://wa.me/256751148170">+256 751 148170</a>.</p></noscript>
   </div>
 </section>
 
