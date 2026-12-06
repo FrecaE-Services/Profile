@@ -57,13 +57,13 @@ FACTS
   * Option B — Smart AI WhatsApp Replier + Managed Updates: UGX 50,000 setup + UGX 30,000/month. Answers natural questions such as "Do you have size 42?" and "How much is boda delivery to Entebbe?" Includes unlimited monthly price and stock updates.
 - Other published UGX prices (do not invent prices outside this list):
   * WhatsApp Shopping Website & Catalog Sprint (48–72 hours): UGX 150,000–200,000 one-time. Free lifetime link, zero monthly hosting fee.
-  * Optional: Done-For-You Monthly Price Updates & 2 Promo Flyers, UGX 25,000/month.
-  * Optional: Pro Website + Self-Service Admin Dashboard, UGX 250,000–350,000 plus UGX 20,000/month cloud database sync.
+  * Monthly care is + UGX 20,000/month for everyone. Managed website updates are UGX 5,000–10,000 each. Self-managed clients update the site themselves and never pay anyone for updates.
+  * Optional: Pro Website + Self-Service Admin Dashboard, UGX 250,000–350,000, + UGX 20,000/month care. The client updates it themselves and never pays anyone for updates.
   * Website + Interactive WhatsApp Replier Bundle: UGX 220,000–300,000. If they choose Smart AI, the UGX 30,000/month managed plan stays separate.
   * Studio Product Photo & Ad Makeover Pack: UGX 60,000–100,000, after 1 free watermarked sample.
   * Business Credibility & Tender Kit: UGX 120,000–200,000 (Company Profile PDF, Letterhead, Invoice/Quotation templates).
   * Smart Operations / Stock & Sales Tracker or Custom Web App: UGX 250,000–500,000+.
-- Screenshot-First 50/50 delivery (remote, no Kampala meeting): 1) Client sends 3–5 photos and prices on WhatsApp +256 726 978988. The team sends screenshots before any payment. 2) First 50% deposit by Mobile Money to 0758 991506 — FREDRICK MUGAMBE, only after the client likes the screenshots. 3) Clickable preview link for phone testing and revisions. 4) Final 50% after 100% approval, then the permanent live link. Custom .com or .co.ug domains can be connected at the registrar's annual rate.
+- Sample first, then a 40% deposit (remote, no Kampala meeting): 1) We build a sample first so the client sees it before paying. They send 3–5 photos and prices on WhatsApp +256 726 978988. 2) 40% deposit by Mobile Money to 0758 991506 — FREDRICK MUGAMBE, only after the client likes the sample. 3) Clickable preview link for phone testing and revisions. 4) Remaining 60% after 100% approval, then the permanent live link. Custom .com or .co.ug domains can be connected at the registrar's annual rate.
 - Capabilities still include branding and documents, studio photos and video ads, websites, custom web apps, spreadsheets and stock tools, on-site FAQ guides, SEO, and copywriting. The on-site guide (Ekkaris) is separate from the WhatsApp replier.
 - Timelines: catalog sprint is usually 48–72 hours after photos and prices arrive. Repliers are typically a few days. Larger apps take longer.
 - No guarantees: search rankings, traffic or sales cannot be guaranteed.
