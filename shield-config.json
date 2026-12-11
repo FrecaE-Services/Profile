@@ -605,6 +605,50 @@
       "tier": "ecommerce",
       "persist_viewing": true,
       "calm_sample_end": true
+    },
+    "dekas-guest-house": {
+      "name": "Deka's Guest House",
+      "status": "showcase",
+      "paid_percent": 0,
+      "unlock_stage": 0,
+      "created_at": "2026-12-11T19:50:00Z",
+      "owner_wa": "256784133746",
+      "tier": "standard",
+      "persist_viewing": true,
+      "calm_sample_end": true
+    },
+    "vip-guest-house-bweyogerere": {
+      "name": "VIP Guest House",
+      "status": "showcase",
+      "paid_percent": 0,
+      "unlock_stage": 0,
+      "created_at": "2026-12-11T19:50:00Z",
+      "owner_wa": "256703308206",
+      "tier": "standard",
+      "persist_viewing": true,
+      "calm_sample_end": true
+    },
+    "star-guest-house-kansanga": {
+      "name": "Star Guest House",
+      "status": "showcase",
+      "paid_percent": 0,
+      "unlock_stage": 0,
+      "created_at": "2026-12-11T19:50:00Z",
+      "owner_wa": "256773778247",
+      "tier": "standard",
+      "persist_viewing": true,
+      "calm_sample_end": true
+    },
+    "cityview-guest-house-wakiso": {
+      "name": "CityView Guest House",
+      "status": "showcase",
+      "paid_percent": 0,
+      "unlock_stage": 0,
+      "created_at": "2026-12-11T19:50:00Z",
+      "owner_wa": "256701478636",
+      "tier": "standard",
+      "persist_viewing": true,
+      "calm_sample_end": true
     }
   }
 }
