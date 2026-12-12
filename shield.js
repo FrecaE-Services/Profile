@@ -661,6 +661,17 @@
       "tier": "standard",
       "persist_viewing": true,
       "calm_sample_end": true
+    },
+    "glo-scents": {
+      "name": "Glo Scents and Beauty",
+      "status": "showcase",
+      "paid_percent": 0,
+      "unlock_stage": 0,
+      "created_at": "2026-12-12T11:30:00Z",
+      "owner_wa": "256776551349",
+      "tier": "ecommerce",
+      "persist_viewing": true,
+      "calm_sample_end": true
     }
   }
 };
