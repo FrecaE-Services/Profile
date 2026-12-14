@@ -683,6 +683,17 @@
       "tier": "ecommerce",
       "persist_viewing": true,
       "calm_sample_end": true
+    },
+    "ross-trading-store": {
+      "name": "Ross Trading Store",
+      "status": "showcase",
+      "paid_percent": 0,
+      "unlock_stage": 0,
+      "created_at": "2026-12-14T08:51:00Z",
+      "owner_wa": "256743182202",
+      "tier": "ecommerce",
+      "persist_viewing": true,
+      "calm_sample_end": true
     }
   }
 };
