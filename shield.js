@@ -694,6 +694,28 @@
       "tier": "ecommerce",
       "persist_viewing": true,
       "calm_sample_end": true
+    },
+    "owen": {
+      "name": "Owen",
+      "status": "showcase",
+      "paid_percent": 0,
+      "unlock_stage": 0,
+      "created_at": "2026-12-15T07:29:07Z",
+      "owner_wa": "256751261313",
+      "tier": "ecommerce",
+      "persist_viewing": true,
+      "calm_sample_end": true
+    },
+    "mulunji-braided-wigs": {
+      "name": "Mulunji Braided wigs",
+      "status": "showcase",
+      "paid_percent": 0,
+      "unlock_stage": 0,
+      "created_at": "2026-12-15T07:29:07Z",
+      "owner_wa": "256708988986",
+      "tier": "ecommerce",
+      "persist_viewing": true,
+      "calm_sample_end": true
     }
   }
 };
