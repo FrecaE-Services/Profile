@@ -1,0 +1,21 @@
+{
+  "default_preview_hours": 72,
+  "showcase_seconds": 180,
+  "freca_wa": "256726978988",
+  "momo_number": "0758 991506",
+  "momo_name": "FREDRICK MUGAMBE",
+  "portfolio_url": "https://frecae-services.github.io/Profile/",
+  "sites": {
+    "nanitacreatives": {
+      "name": "nanitacreatives",
+      "status": "showcase",
+      "paid_percent": 0,
+      "unlock_stage": 0,
+      "created_at": "2026-12-16T16:55:00Z",
+      "owner_wa": "256753300226",
+      "tier": "ecommerce",
+      "persist_viewing": true,
+      "calm_sample_end": true
+    }
+  }
+}
