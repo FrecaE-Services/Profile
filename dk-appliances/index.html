@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>DK Appliances | Home Appliances & Electronics – Kampala</title>
-  <meta name="description" content="Quality home appliances and electronics at unbeatable prices. Doorstep delivery & cash on delivery. Open 24 hours in Kampala." />
+  <title>DK Appliance Store | Home Appliances & Electronics – Kampala</title>
+  <meta name="description" content="All home appliances and a wide range of electronics at unbeatable prices. Doorstep delivery, cash on delivery, and unlimited discounts. Open 24 hours in Kampala." />
   <meta name="theme-color" content="#14213d" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213d'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-size='22' font-weight='700' fill='%23ffffff'%3EDK%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="images/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -92,10 +93,9 @@ input, textarea { font-family: inherit; }
 }
 .logo { display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer; }
 .logo-mark {
-  flex: none; width: 38px; height: 38px; border-radius: 11px;
-  background: var(--navy); color: #fff;
-  display: grid; place-items: center;
-  font-weight: 800; font-size: 0.78rem; letter-spacing: 0.02em;
+  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  object-fit: cover; background: #fff;
+  box-shadow: 0 0 0 1px var(--border), var(--shadow-sm);
 }
 .logo-copy { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
 .logo-text {
@@ -186,6 +186,11 @@ input, textarea { font-family: inherit; }
 .hero-content {
   position: relative; z-index: 1; text-align: center;
   max-width: 680px; margin: 0 auto;
+}
+.hero-logo {
+  width: 88px; height: 88px; margin: 0 auto 16px; border-radius: 50%;
+  object-fit: cover; background: #fff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
 }
 .hero-kicker {
   display: inline-block; margin-bottom: 14px;
@@ -305,7 +310,10 @@ input, textarea { font-family: inherit; }
 }
 .product-price {
   font-weight: 800; font-size: 0.82rem; color: var(--text); letter-spacing: -0.02em;
-  white-space: nowrap;
+  line-height: 1.25;
+}
+.product-price.is-por, .detail-price.is-por, .cart-item-price.is-por, .cart-item-total.is-por {
+  color: var(--primary);
 }
 .add-btn {
   width: 36px; height: 36px; border-radius: 50%; background: var(--navy);
@@ -599,6 +607,11 @@ input, textarea { font-family: inherit; }
 }
 .footer-grid { display: grid; gap: 28px; margin-bottom: 32px; }
 @media (min-width: 640px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; } }
+.footer-logo {
+  width: 64px; height: 64px; border-radius: 50%; object-fit: cover;
+  background: #fff; margin-bottom: 12px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.16);
+}
 .footer-brand strong { display: block; font-size: 1.1rem; margin-bottom: 8px; color: #fff; }
 .footer-brand p { font-size: 0.9rem; color: #aebbd3; margin-bottom: 8px; }
 .footer-brand .address { font-size: 0.85rem; line-height: 1.55; }
@@ -631,6 +644,8 @@ input, textarea { font-family: inherit; }
 @media (max-width: 479px) {
   .product-desc { display: none; }
   .hero { padding: 40px 0 44px; }
+  .hero-logo { width: 72px; height: 72px; }
+  .product-price { font-size: 0.74rem; }
   .section { padding: 40px 0; }
   .cart-item { gap: 10px; }
   .cart-thumb { width: 72px; height: 56px; }
@@ -658,9 +673,9 @@ input, textarea { font-family: inherit; }
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" data-nav="home">
-        <span class="logo-mark" aria-hidden="true">DK</span>
+        <img class="logo-mark" src="images/logo.png" alt="DK Appliance Store logo" width="44" height="44" />
         <span class="logo-copy">
-          <span class="logo-text">DK Appliances</span>
+          <span class="logo-text">DK Appliance Store</span>
           <small>Kampala</small>
         </span>
       </a>
@@ -684,9 +699,10 @@ input, textarea { font-family: inherit; }
     <section class="hero">
       <div class="hero-bg"></div>
       <div class="container hero-content">
+        <img class="hero-logo" src="images/logo.png" alt="DK Appliance Store" width="88" height="88" />
         <p class="hero-kicker">Kooki Tower · Kampala</p>
         <h1>DK Appliance Store</h1>
-        <p class="hero-tagline">Quality home appliances & electronics at unbeatable prices. Doorstep delivery · Cash on delivery · Open 24 hours.</p>
+        <p class="hero-tagline">All home appliances and a wide range of electronics at unbeatable prices. Doorstep delivery · Cash on delivery · Open 24 hours.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" data-nav="catalog">Shop Now</a>
           <a href="https://wa.me/256702671069" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp Us</a>
@@ -695,6 +711,7 @@ input, textarea { font-family: inherit; }
           <span class="badge">Cash on Delivery</span>
           <span class="badge">Doorstep Delivery</span>
           <span class="badge">Open 24 Hours</span>
+          <span class="badge">Unlimited Discounts</span>
         </div>
       </div>
     </section>
@@ -705,18 +722,18 @@ input, textarea { font-family: inherit; }
           <a class="see-all" data-nav="catalog">See all →</a>
         </div>
         <div class="category-grid">
-          <div class="category-card" data-cat="tvs"><div class="cat-icon">📺</div><h3>TVs</h3><p>OLED, Smart & Digital</p></div>
-          <div class="category-card" data-cat="fridges"><div class="cat-icon">🧊</div><h3>Fridges</h3><p>Side-by-side & Frost-free</p></div>
-          <div class="category-card" data-cat="fans"><div class="cat-icon">💨</div><h3>Fans</h3><p>Wall & Standing</p></div>
-          <div class="category-card" data-cat="cameras"><div class="cat-icon">📷</div><h3>Cameras</h3><p>Security & Network</p></div>
-          <div class="category-card" data-cat="small"><div class="cat-icon">🔌</div><h3>Small Appliances</h3><p>Blenders, ACs & more</p></div>
+          <div class="category-card" data-cat="tvs"><div class="cat-icon">📺</div><h3>TVs</h3><p>OLED & Smart TVs</p></div>
+          <div class="category-card" data-cat="fridges"><div class="cat-icon">🧊</div><h3>Fridges</h3><p>Side-by-side smart fridges</p></div>
+          <div class="category-card" data-cat="laundry"><div class="cat-icon">🧺</div><h3>Laundry</h3><p>Washers & garment care</p></div>
+          <div class="category-card" data-cat="cookers"><div class="cat-icon">🍳</div><h3>Cookers</h3><p>Gas, electric & ovens</p></div>
+          <div class="category-card" data-cat="small"><div class="cat-icon">🔌</div><h3>Small Appliances</h3><p>Fryers, steamers & more</p></div>
         </div>
       </div>
     </section>
     <section class="section featured-products">
       <div class="container">
         <div class="section-header">
-          <h2>Featured Products</h2>
+          <h2>Shop the Catalog</h2>
           <a class="see-all" data-nav="catalog">View catalog →</a>
         </div>
         <div class="product-grid" id="featuredProducts"></div>
@@ -727,7 +744,7 @@ input, textarea { font-family: inherit; }
         <div class="social-strip">
           <div class="social-item">
             <div class="social-icon facebook">f</div>
-            <div><strong>DK Appliances</strong><span>473 Likes on Facebook</span></div>
+            <div><strong>DK Appliance Store</strong><span>473 Likes on Facebook</span></div>
           </div>
           <div class="social-item">
             <div class="social-icon instagram">📷</div>
@@ -754,7 +771,7 @@ input, textarea { font-family: inherit; }
     <section class="page-header">
       <div class="container">
         <h1>Catalog</h1>
-        <p>All home appliances & electronics — unbeatable prices, cash on delivery.</p>
+        <p>Real catalog items from DK Appliance Store — unbeatable prices, cash on delivery.</p>
       </div>
     </section>
     <section class="section catalog-section">
@@ -763,8 +780,8 @@ input, textarea { font-family: inherit; }
           <button class="tab active" data-cat="all">All</button>
           <button class="tab" data-cat="tvs">TVs</button>
           <button class="tab" data-cat="fridges">Fridges</button>
-          <button class="tab" data-cat="fans">Fans</button>
-          <button class="tab" data-cat="cameras">Cameras</button>
+          <button class="tab" data-cat="laundry">Laundry</button>
+          <button class="tab" data-cat="cookers">Cookers</button>
           <button class="tab" data-cat="small">Small Appliances</button>
         </div>
         <div class="product-grid" id="catalogGrid"></div>
@@ -799,6 +816,7 @@ input, textarea { font-family: inherit; }
             <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">UGX 0</span></div>
             <div class="summary-row"><span>Delivery</span><span>Cash on Delivery</span></div>
             <div class="summary-row total"><span>Total</span><span id="cartTotal">UGX 0</span></div>
+            <p class="checkout-note" id="cartPriceNote" hidden></p>
             <div class="checkout-note">
               <strong>Payment:</strong> Cash on Delivery available. We’ll confirm your order by phone/WhatsApp.
             </div>
@@ -808,9 +826,9 @@ input, textarea { font-family: inherit; }
               <label>Phone / WhatsApp<input type="tel" name="phone" required placeholder="+256..." /></label>
               <label>Delivery Address<textarea name="address" rows="3" required placeholder="Street, area, Kampala..."></textarea></label>
               <label class="radio-label"><input type="radio" name="payment" value="cod" checked /> Cash on Delivery</label>
-              <button type="submit" class="btn btn-primary btn-block">Place Order (Demo)</button>
+              <button type="submit" class="btn btn-primary btn-block">Send Order on WhatsApp</button>
             </form>
-            <p class="demo-disclaimer">This is a frontend demo. No order is actually submitted or charged.</p>
+            <p class="demo-disclaimer">This is a frontend demo. Your order opens in WhatsApp so the shop can confirm price and delivery.</p>
           </aside>
         </div>
       </div>
@@ -862,15 +880,15 @@ input, textarea { font-family: inherit; }
               <a href="https://wa.me/256702671069" target="_blank" rel="noopener" class="btn btn-whatsapp-lg">WhatsApp</a>
             </div>
             <div class="about-block">
-              <h3>About DK Appliances</h3>
-              <p>Enjoy a variety of quality products — all home appliances and a wide range of electronics at unbeatable prices. Doorstep deliveries, cash on delivery available. For orders and enquiries inbox/call +256 702 671 069. Look forward to unlimited discounts and amazing service.</p>
+              <h3>About DK Appliance Store</h3>
+              <p>Enjoy a variety of quality products — all home appliances and a wide range of electronics at unbeatable prices. Doorstep deliveries, cash on delivery, and unlimited discounts. For orders and enquiries inbox/call +256 702 671 069.</p>
             </div>
           </div>
           <div class="map-placeholder">
             <div class="map-frame">
               <div class="map-content">
                 <div class="map-pin">📍</div>
-                <p><strong>DK Appliances</strong></p>
+                <p><strong>DK Appliance Store</strong></p>
                 <p>Kooki Tower, Level 6<br>7 Buganda Rd, Kampala</p>
                 <p class="map-note">Map placeholder — near Sheraton Kampala Hotel & Kampala Capital City Authority</p>
               </div>
@@ -885,8 +903,9 @@ input, textarea { font-family: inherit; }
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <strong>DK Appliances</strong>
-        <p>Quality home appliances & electronics at unbeatable prices.</p>
+        <img class="footer-logo" src="images/logo.png" alt="DK Appliance Store logo" width="64" height="64" />
+        <strong>DK Appliance Store</strong>
+        <p>All home appliances and a wide range of electronics at unbeatable prices.</p>
         <p class="address">7 Buganda Rd, Kooki Tower Level 6, Shop 647<br>Kampala, Uganda</p>
       </div>
       <div class="footer-links">
@@ -905,7 +924,7 @@ input, textarea { font-family: inherit; }
     </div>
     <div class="footer-bottom">
       <div class="container">
-        <p>© 2026 DK Appliances. Demo frontend only — no real transactions.</p>
+        <p>© 2026 DK Appliance Store. Demo frontend only — no real transactions.</p>
         <p>Website by <a href="https://frecae-services.github.io/Profile/website-development-uganda/" target="_blank" rel="noopener">Freca E-Services</a></p>
       </div>
     </div>
@@ -914,22 +933,48 @@ input, textarea { font-family: inherit; }
   <script>
 /* ===== Data ===== */
 const PRODUCTS = [
-  { id: "lg-oled-tv", name: "LG OLED TV AI ThinQ", shortName: "LG OLED TV AI ThinQ", category: "tvs", price: 8000000, description: "Brand new LG OLED TV 55\". Stunning picture quality with AI ThinQ smart features. Perfect for movies and sports.", image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=600&h=400&fit=crop", badge: "Featured" },
-  { id: "samsung-frame-55", name: "The Frame Samsung 55\"", shortName: "The Frame Samsung 55\"", category: "tvs", price: 5000000, description: "Samsung The Frame 55\" – art mode when off, stunning QLED when on. Lifestyle TV for modern homes.", image: "https://images.unsplash.com/photo-1593784991095-a20506947072?w=600&h=400&fit=crop", badge: null },
-  { id: "hisense-32-tv", name: "Hisense 32\" Digital TV", shortName: "Hisense 32\" digital tv", category: "tvs", price: 700000, description: "32\" digital satellite TV with clear picture. Great entry-level TV for bedrooms or small living rooms.", image: "https://images.unsplash.com/photo-1461151304267-38535e780cf4?w=600&h=400&fit=crop", badge: null },
-  { id: "hisense-ac-9000", name: "Hisense 9000BTU Portable AC", shortName: "Hisense 9000btu portable AC", category: "small", price: 1850000, description: "Portable air conditioner 9000 BTU. Easy to move between rooms. Ideal for apartments and offices.", image: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&h=400&fit=crop", badge: null },
-  { id: "hikvision-dome", name: "HikVision Network Dome Camera", shortName: "HIK VISION NETWORK...", category: "cameras", price: 450000, description: "HikVision fixed dome network camera H.265+. Reliable security camera for home or business.", image: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=600&h=400&fit=crop", badge: null },
-  { id: "chiq-560l", name: "Chiq 560L Side-by-Side Fridge", shortName: "Chiq 560l fridge", category: "fridges", price: 3200000, description: "Chiq 560L side-by-side frost-free fridge. Large capacity, modern design, energy efficient.", image: "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&h=400&fit=crop", badge: null },
-  { id: "hoffman-blender", name: "Hoffman's Commercial Blender", shortName: "Hoffmans commercial blender", category: "small", price: 380000, description: "Commercial blender with 4500W motor. Powerful performance for smoothies, juices and more.", image: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=600&h=400&fit=crop", badge: null },
-  { id: "sonashi-wall-fan", name: "Sonashi Wall Fan", shortName: "Sonashi wall fan", category: "fans", price: 185000, description: "Sonashi wall fan with remote control. Quiet, powerful airflow. Easy wall mounting.", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop", badge: null },
-  { id: "lg-smart-fridge", name: "LG Smart Fridge Side-by-Side", shortName: "LG smart fridge", category: "fridges", price: 6500000, description: "LG side-by-side smart fridge. WiFi connectivity, spacious compartments, premium finish.", image: "https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=600&h=400&fit=crop", badge: "Premium" }
+  { id: "lg-oled-tv-55c9", name: "LG OLED TV AI ThinQ 55-inch C9", shortName: "LG OLED TV 55C9", category: "tvs", price: 8000000, description: "Brand new LG OLED TV 55C9. OLED Display, ThinQ AI, Dolby Vision - Atmos, AI Sound 40W. Model: 55C9.", image: "images/lg-oled-tv-55c9.jpg", badge: "Featured" },
+  { id: "lg-smart-fridge", name: "LG Smart Fridge (Side-by-Side)", shortName: "LG Smart Fridge", category: "fridges", price: 14000000, description: "LG side-by-side smart fridge with both water dispenser and ice cube dispenser. Comes with free delivery across the country.", image: "images/lg-smart-fridge.jpg", badge: "Premium" },
+  { id: "hisense-10kg-washer", name: "Hisense 10kg Washing Machine", shortName: "Hisense 10kg Washer", category: "laundry", price: 2100000, description: "Hisense 10kg front-loading washing machine with inverter and Steam Wash option. Comes with 3 years warranty and 10 years warranty on the motor.", image: "images/hisense-10kg-washer.jpg", badge: null },
+  { id: "hisense-90x60-cooker", name: "Hisense 90×60cm Cooker", shortName: "Hisense 90×60cm Cooker", category: "cookers", price: 2500000, description: "Hisense 90×60cm cooker with 2 electric hot plates and 4 gas burners, grill tray, turbo fan, rotisserie, and timer.", image: "images/hisense-90x60-cooker.jpg", badge: null },
+  { id: "black-decker-steamer", name: "Black+Decker Portable Garment Steamer", shortName: "Black+Decker Steamer", category: "laundry", price: 350000, description: "Black+Decker 1500W portable garment steamer. Ready to use in 40s, 260ml detachable water tank, auto shut-off after 8 mins of inactivity, deodorizes clothes for better hygiene.", image: "images/black-decker-steamer.jpg", badge: null },
+  { id: "kings-60x60-cooker", name: "Kings 60×60cm Cooker", shortName: "Kings 60×60cm Cooker", category: "cookers", price: 1200000, description: "Kings 60×60cm cooker with 2 electric hot plates and 2 gas burners, timer, auto ignition, electric oven, rotisserie, grill rack, and oven bulb. Comes with free delivery.", image: "images/kings-60x60-cooker.jpg", badge: null },
+  { id: "kenwood-deep-fryer", name: "Kenwood 3L Deep Fryer", shortName: "Kenwood 3L Deep Fryer", category: "small", price: 350000, description: "Kenwood 3L capacity deep fryer with 30-min timer, adjustable temperature knob, removable filter for cleaning oil, and 2000W power.", image: "images/kenwood-deep-fryer.jpg", badge: null },
+  { id: "blueflame-60x60-cooker", name: "60×60cm Blueflame Cooker", shortName: "Blueflame 60×60cm Cooker", category: "cookers", price: null, description: "60×60cm Blueflame cooker with turbo fan, 3 gas burners and 1 electric hotplate, electric oven, glass lid top, jet nozzles, and timer.", image: "images/blueflame-60x60-cooker.jpg", badge: null },
+  { id: "geepas-hot-plate", name: "Geepas Electric Single Hot Plate (GHP32013)", shortName: "Geepas Hot Plate GHP32013", category: "small", price: null, description: "Geepas 1000W electric single hot plate (Model GHP32013). Adjustable temperature control, indicator light, product size 220×240×70mm, auto-thermostat, and overheat protection.", image: "images/geepas-hot-plate.jpg", badge: null }
 ];
 
-function formatUGX(amount) { return "UGX " + amount.toLocaleString("en-UG"); }
+const CATEGORY_LABELS = {
+  tvs: "TVs",
+  fridges: "Fridges",
+  laundry: "Laundry",
+  cookers: "Cookers",
+  small: "Small Appliances"
+};
+const WHATSAPP_NUMBER = "256702671069";
+
+function hasFixedPrice(product) {
+  return !!product && typeof product.price === "number" && Number.isFinite(product.price) && product.price > 0;
+}
+function formatUGX(amount) {
+  if (typeof amount !== "number" || !Number.isFinite(amount)) return "Price on Request";
+  return "UGX " + amount.toLocaleString("en-UG");
+}
+function formatPrice(product) {
+  return hasFixedPrice(product) ? formatUGX(product.price) : "Price on Request";
+}
+function formatLineTotal(product, qty) {
+  if (!hasFixedPrice(product)) return "Price on Request";
+  const total = product.price * qty;
+  return Number.isFinite(total) ? formatUGX(total) : "Price on Request";
+}
 function getProductById(id) { return PRODUCTS.find(p => p.id === id); }
 function getProductsByCategory(cat) {
   if (!cat || cat === "all") return PRODUCTS;
   return PRODUCTS.filter(p => p.category === cat);
+}
+function categoryLabel(cat) {
+  return CATEGORY_LABELS[cat] || cat;
 }
 function escapeAttr(value) {
   return String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -959,8 +1004,44 @@ function updateQty(productId, qty) {
   if (qty <= 0) removeFromCart(productId); else { item.qty = qty; saveCart(cart); }
 }
 function getCartCount() { return getCart().reduce((s, i) => s + i.qty, 0); }
-function getCartTotal() {
-  return getCart().reduce((s, i) => { const p = getProductById(i.id); return s + (p ? p.price * i.qty : 0); }, 0);
+function getCartPricing() {
+  let pricedTotal = 0;
+  let pricedCount = 0;
+  let requestCount = 0;
+  getCart().forEach(item => {
+    const product = getProductById(item.id);
+    if (!product) return;
+    if (hasFixedPrice(product)) {
+      pricedTotal += product.price * item.qty;
+      pricedCount += item.qty;
+    } else {
+      requestCount += item.qty;
+    }
+  });
+  if (!Number.isFinite(pricedTotal)) pricedTotal = 0;
+  return { pricedTotal, pricedCount, requestCount };
+}
+function formatCartTotal(pricing) {
+  if (!pricing.pricedCount && pricing.requestCount) return "Price on Request";
+  if (pricing.requestCount) return formatUGX(pricing.pricedTotal) + " + items on request";
+  return formatUGX(pricing.pricedTotal || 0);
+}
+function buildWhatsAppOrderMessage(details) {
+  const lines = ["Hi DK Appliance Store, I would like to place this order:", ""];
+  getCart().forEach(item => {
+    const product = getProductById(item.id);
+    if (!product) return;
+    lines.push("• " + product.name + " × " + item.qty + " — " + formatLineTotal(product, item.qty));
+  });
+  const pricing = getCartPricing();
+  lines.push("", "Total: " + formatCartTotal(pricing));
+  if (details) {
+    lines.push("", "Name: " + details.name, "Phone: " + details.phone, "Address: " + details.address, "Payment: Cash on Delivery");
+  }
+  return lines.join("\n");
+}
+function whatsappUrl(message) {
+  return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
 }
 function updateCartCount() {
   const el = document.getElementById("cartCount");
@@ -1001,9 +1082,9 @@ function productCardHTML(p) {
       </div>
       <div class="product-info">
         <a class="product-name" data-product="${p.id}">${p.shortName || p.name}</a>
-        <p class="product-desc">${p.description.slice(0, 60)}...</p>
+        <p class="product-desc">${p.description}</p>
         <div class="product-footer">
-          <span class="product-price">${formatUGX(p.price)}</span>
+          <span class="product-price${hasFixedPrice(p) ? "" : " is-por"}">${formatPrice(p)}</span>
           <button class="add-btn" data-id="${p.id}" aria-label="Add to cart">+</button>
         </div>
       </div>
@@ -1013,7 +1094,7 @@ function productCardHTML(p) {
 function renderFeatured() {
   const grid = document.getElementById("featuredProducts");
   if (!grid) return;
-  grid.innerHTML = PRODUCTS.slice(0, 6).map(productCardHTML).join("");
+  grid.innerHTML = PRODUCTS.map(productCardHTML).join("");
   bindProductClicks(grid);
 }
 
@@ -1044,15 +1125,15 @@ function renderProductDetail(id) {
     container.innerHTML = `<p>Product not found. <a data-nav="catalog" style="color:var(--primary);cursor:pointer">Back to catalog</a></p>`;
     return;
   }
-  document.title = p.name + " | DK Appliances";
+  document.title = p.name + " | DK Appliance Store";
   container.innerHTML = `
     <div class="detail-image" data-fallback="${escapeAttr(p.name)}">
       <img src="${p.image}" alt="${escapeAttr(p.name)}" onerror="handleImageError(this)" />
     </div>
     <div class="detail-info">
-      <span class="detail-category">${p.category === "small" ? "Small Appliances" : p.category}</span>
+      <span class="detail-category">${categoryLabel(p.category)}</span>
       <h1>${p.name}</h1>
-      <p class="detail-price">${formatUGX(p.price)}</p>
+      <p class="detail-price${hasFixedPrice(p) ? "" : " is-por"}">${formatPrice(p)}</p>
       <p class="detail-desc">${p.description}</p>
       <div class="delivery-note"><strong>✓ Cash on delivery available</strong> · Doorstep delivery in Kampala</div>
       <div class="qty-row">
@@ -1064,7 +1145,7 @@ function renderProductDetail(id) {
         </div>
       </div>
       <button class="btn btn-primary btn-lg" id="addToCartDetail">Add to Cart</button>
-      <a href="https://wa.me/256702671069?text=${encodeURIComponent("Hi DK Appliances, I'm interested in " + p.name)}" target="_blank" rel="noopener" class="btn btn-outline btn-lg">Enquire on WhatsApp</a>
+      <a href="${whatsappUrl("Hi DK Appliance Store, I'm interested in " + p.name + " (" + formatPrice(p) + ").")}" target="_blank" rel="noopener" class="btn btn-outline btn-lg">Enquire on WhatsApp</a>
     </div>`;
   let qty = 1;
   const input = document.getElementById("qtyInput");
@@ -1081,6 +1162,8 @@ function renderCart() {
     container.innerHTML = `<div class="empty-cart"><p>Your cart is empty.</p><a class="btn btn-primary" data-nav="catalog">Browse Catalog</a></div>`;
     document.getElementById("cartSubtotal").textContent = formatUGX(0);
     document.getElementById("cartTotal").textContent = formatUGX(0);
+    const note = document.getElementById("cartPriceNote");
+    if (note) note.hidden = true;
     container.querySelector("[data-nav]")?.addEventListener("click", () => showPage("catalog"));
     return;
   }
@@ -1094,7 +1177,7 @@ function renderCart() {
         </div>
         <div class="cart-item-info">
           <a data-product="${p.id}">${p.name}</a>
-          <p class="cart-item-price">${formatUGX(p.price)}</p>
+          <p class="cart-item-price${hasFixedPrice(p) ? "" : " is-por"}">${formatPrice(p)}</p>
           <div class="qty-control small">
             <button type="button" class="qty-btn cart-qty-minus">−</button>
             <span class="cart-qty">${item.qty}</span>
@@ -1102,7 +1185,7 @@ function renderCart() {
           </div>
         </div>
         <div class="cart-item-right">
-          <span class="cart-item-total">${formatUGX(p.price * item.qty)}</span>
+          <span class="cart-item-total${hasFixedPrice(p) ? "" : " is-por"}">${formatLineTotal(p, item.qty)}</span>
           <button type="button" class="remove-btn" aria-label="Remove">✕</button>
         </div>
       </div>`;
@@ -1120,9 +1203,17 @@ function renderCart() {
     row.querySelector(".remove-btn").onclick = () => { removeFromCart(id); renderCart(); };
     row.querySelector("[data-product]")?.addEventListener("click", () => showPage("product", id));
   });
-  const total = getCartTotal();
-  document.getElementById("cartSubtotal").textContent = formatUGX(total);
-  document.getElementById("cartTotal").textContent = formatUGX(total);
+  const pricing = getCartPricing();
+  const totalLabel = formatCartTotal(pricing);
+  document.getElementById("cartSubtotal").textContent = totalLabel;
+  document.getElementById("cartTotal").textContent = totalLabel;
+  const note = document.getElementById("cartPriceNote");
+  if (note) {
+    note.hidden = !pricing.requestCount;
+    note.textContent = pricing.pricedCount
+      ? "Some items are priced on request. The shop will confirm those prices on WhatsApp."
+      : "These items are priced on request. The shop will confirm the total on WhatsApp.";
+  }
 }
 
 /* ===== Init ===== */
@@ -1153,10 +1244,14 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("checkoutForm")?.addEventListener("submit", e => {
     e.preventDefault();
     if (!getCart().length) { showToast("Cart is empty"); return; }
-    showToast("Order placed (demo only) — we’ll contact you!");
-    localStorage.removeItem(CART_KEY);
-    updateCartCount();
-    setTimeout(() => { renderCart(); e.target.reset(); }, 800);
+    const details = {
+      name: e.target.name.value.trim(),
+      phone: e.target.phone.value.trim(),
+      address: e.target.address.value.trim()
+    };
+    const orderUrl = whatsappUrl(buildWhatsAppOrderMessage(details));
+    window.open(orderUrl, "_blank", "noopener");
+    showToast("Opening WhatsApp with your order…");
   });
 });
   </script>
