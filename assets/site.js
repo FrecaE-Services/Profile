@@ -108,8 +108,8 @@
       reply: "The process is simple: 1) we build a sample first, 2) you review and we refine it, 3) we launch and hand over. Request a free sample and quote to begin."
     },
     {
-      keys: ["international", "worldwide", "remote", "east africa", "where", "location"],
-      reply: "Freca E-Services works remotely with growing businesses in East Africa and worldwide. The whole project can run on WhatsApp and email, from sample to launch."
+      keys: ["international", "worldwide", "remote", "africa", "east africa", "where", "location"],
+      reply: "Freca E-Services works remotely with growing businesses across Africa and worldwide. The whole project can run on WhatsApp and email, from sample to launch."
     },
     {
       keys: ["contact", "whatsapp", "email", "phone", "reach"],
