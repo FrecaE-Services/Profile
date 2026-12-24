@@ -113,7 +113,7 @@
     },
     {
       keys: ["contact", "whatsapp", "email", "phone", "reach"],
-      reply: "WhatsApp: +256 726 978988. Email: fredrickstads@gmail.com. We are available 24/7 and work remotely."
+      reply: "WhatsApp: +256 726 978988. Email: hello@frecaeservices.com. We are available 24/7 and work remotely."
     },
     {
       keys: ["other", "automation", "google", "seo", "visual", "tool"],
