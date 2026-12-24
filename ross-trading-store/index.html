@@ -123,6 +123,7 @@
   <div class="wrap">
     <p><strong id="footName">Ross Trading Store</strong> &middot; <span id="footLoc">Kampala, Uganda</span> &middot; <span id="footHours">Open 24 hours</span></p>
     <p class="credit">Website by <a href="https://frecae-services.github.io/Profile/" target="_blank" rel="noopener">Freca E-Services</a></p>
+    <p class="staff-login"><a href="./admin/" rel="nofollow">Staff Login</a></p>
   </div>
 </footer>
 
@@ -174,20 +175,5 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
-<script>
-(function () {
-  var root = document.documentElement;
-  function sync() {
-    var b = document.querySelector("#freca-shield-root .fs-banner"), h = 0;
-    if (b) { var t = b.getBoundingClientRect().bottom; if (t > 0) h = Math.ceil(t); }
-    root.style.setProperty("--shield-h", h + "px");
-  }
-  window.addEventListener("resize", sync);
-  window.addEventListener("scroll", sync, { passive: true });
-  new MutationObserver(sync).observe(document.body, { childList: true, subtree: true });
-  sync();
-})();
-</script>
-<script src="../shield.js" data-site-slug="ross-trading-store" defer></script>
 </body>
 </html>
