@@ -119,6 +119,9 @@ h2{font-size:1.45rem;color:var(--navy)}
 .foot strong{color:#fff}
 .credit{margin-top:6px}
 .credit a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.staff-login{margin-top:12px}
+.staff-login a{color:var(--steel2);font-size:.78rem;letter-spacing:.02em;text-decoration:underline;text-underline-offset:3px}
+.staff-login a:hover,.staff-login a:focus-visible{color:#fff}
 
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:60}
 .fab:hover{background:var(--wa-d)}
