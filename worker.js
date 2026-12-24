@@ -58,7 +58,7 @@ FACTS
 - Other services, without prices: WhatsApp Business Automation, Google Business and Search Visibility, Custom Web Tools, Product and Ad Visuals.
 - Founder: Fredrick Mugambe (Freca), business analyst and software developer.
 - Work samples: QUEEN16, Pearl Engineering, Payet Electricals, Ross Trading Store, Reshan Cakes, Kataza Interior, Massah Guesthouse.
-- Contact: WhatsApp +256 726 978988. Email fredrickstads@gmail.com. Available 24/7. Remote service.
+- Contact: WhatsApp +256 726 978988. Email hello@frecaeservices.com. Available 24/7. Remote service.
 - No guarantees: search rankings, traffic or sales cannot be guaranteed.
 
 RULES
