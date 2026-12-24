@@ -16,11 +16,13 @@
 </head>
 <body>
 
+<div class="announce" id="announce" hidden></div>
+
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Ross Trading Store home">
       <span class="logo">R</span>
-      <span class="brand-txt"><strong>Ross Trading Store</strong><small>Kampala</small></span>
+      <span class="brand-txt"><strong id="brandName">Ross Trading Store</strong><small id="brandLoc">Kampala</small></span>
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#shop">Shop</a>
@@ -37,8 +39,8 @@
 <main id="top">
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="eyebrow">Kampala, Uganda</p>
-      <h1>Ross Trading Store</h1>
+      <p class="eyebrow" id="heroLoc">Kampala, Uganda</p>
+      <h1 id="heroName">Ross Trading Store</h1>
       <p class="lead">Office furniture, shelves and shop equipment in Kampala.</p>
       <p class="sub">Steel storage racks, supermarket shelving, display racks, cupboards, lockers, safes, waiting benches, office chairs and desks. Pick what you need and order on WhatsApp.</p>
       <div class="hero-cta">
@@ -46,9 +48,9 @@
         <a class="btn btn-ghost" id="heroWa" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
       </div>
       <ul class="facts">
-        <li><b>24 hours</b><span>Open every day</span></li>
+        <li><b id="factHours">24 hours</b><span>Open every day</span></li>
         <li><b>WhatsApp</b><span>Order in one tap</span></li>
-        <li><b>Kampala</b><span>Central Division</span></li>
+        <li><b id="factCity">Kampala</b><span id="factArea">Central Division</span></li>
       </ul>
     </div>
   </section>
@@ -90,7 +92,7 @@
   <section class="about" id="about">
     <div class="wrap about-in">
       <div>
-        <h2>About Ross Trading Store</h2>
+        <h2 id="aboutTitle">About Ross Trading Store</h2>
         <p>Ross Trading Store supplies office furniture and shop and warehouse equipment in Kampala. From steel storage racks and supermarket shelving to lockers, safes, waiting benches, office chairs, desks and conference tables, we help shops, offices, schools and businesses get what they need to run well.</p>
         <p>Not sure what suits your space? Send us a message on WhatsApp and tell us what you are setting up. We will help you choose.</p>
       </div>
@@ -105,9 +107,9 @@
     <div class="wrap">
       <h2>Contact</h2>
       <div class="cards">
-        <div class="info"><span class="ico">&#128205;</span><b>Location</b><p>Kampala, Central Division, Uganda</p></div>
-        <div class="info"><span class="ico">&#128339;</span><b>Hours</b><p>Open 24 hours</p></div>
-        <div class="info"><span class="ico">&#128172;</span><b>Order on WhatsApp</b><p>+256 743 182202</p></div>
+        <div class="info"><span class="ico">&#128205;</span><b>Location</b><p id="contactLoc">Kampala, Central Division, Uganda</p></div>
+        <div class="info"><span class="ico">&#128339;</span><b>Hours</b><p id="contactHours">Open 24 hours</p></div>
+        <div class="info"><span class="ico">&#128172;</span><b>Order on WhatsApp</b><p id="contactPhone">+256 743 182202</p></div>
       </div>
       <a class="btn btn-wa wide" id="contactWa" href="#" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.5A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.4 1.3-1.95 1.35-.5.05-1.1.07-1.8-.12a14 14 0 0 1-1.6-.6c-2.8-1.2-4.6-4-4.75-4.2-.14-.2-1.1-1.5-1.1-2.8 0-1.35.7-2 .95-2.3.25-.28.55-.35.75-.35h.5c.17 0 .4-.05.6.45l.85 2.1c.07.15.1.32 0 .5l-.3.45c-.12.15-.25.3-.1.55.14.26.64 1.05 1.4 1.7.97.85 1.8 1.1 2.05 1.25.25.12.4.1.55-.07.15-.17.65-.75.82-1 .17-.27.35-.22.58-.13l1.9.9c.25.12.4.2.47.3.07.1.07.65-.17 1.35Z"/></svg>
@@ -119,7 +121,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p><strong>Ross Trading Store</strong> &middot; Kampala, Uganda &middot; Open 24 hours</p>
+    <p><strong id="footName">Ross Trading Store</strong> &middot; <span id="footLoc">Kampala, Uganda</span> &middot; <span id="footHours">Open 24 hours</span></p>
     <p class="credit">Website by <a href="https://frecae-services.github.io/Profile/" target="_blank" rel="noopener">Freca E-Services</a></p>
   </div>
 </footer>
@@ -138,8 +140,10 @@
     </div>
     <div class="p-info">
       <p class="p-cat" id="pCat"></p>
+      <p class="p-badge" id="pBadge" hidden></p>
       <h3 id="pTitle"></h3>
       <p class="p-price" id="pPrice"></p>
+      <p class="p-stock" id="pStock" hidden>Out of Stock</p>
       <p class="p-desc" id="pDesc"></p>
       <div class="qty-row">
         <span>Quantity</span>
@@ -167,6 +171,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
 <script src="app.js"></script>
 <script>
 (function () {
