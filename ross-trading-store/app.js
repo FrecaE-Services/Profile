@@ -744,6 +744,89 @@ $("cClose").addEventListener("click",function(){ closeOv("cOverlay"); });
 $("cOverlay").addEventListener("click",function(e){ if(e.target===this) closeOv("cOverlay"); });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ closeOv("pOverlay"); closeOv("cOverlay"); } });
 
+function trimVal(id){
+  var e = $(id);
+  return e ? String(e.value || "").replace(/^\s+|\s+$/g, "") : "";
+}
+function openExternal(url){
+  var w = null;
+  try { w = window.open(url, "_blank", "noopener"); } catch(err){ w = null; }
+  if(!w) window.location.href = url;
+}
+function inquiryMessage(){
+  var name = trimVal("inqName");
+  var biz = trimVal("inqBiz");
+  var loc = trimVal("inqLoc");
+  var req = trimVal("inqReq");
+  return "Hello " + STORE + ", I would like to send a project inquiry.\n\n" +
+    "Name: " + name + "\n" +
+    "Business Type: " + (biz || "-") + "\n" +
+    "Location: " + (loc || "-") + "\n" +
+    "Requirement: " + req;
+}
+function showInquiryMsg(text){
+  var msg = $("inqMsg");
+  if(!msg) return;
+  if(text){ msg.hidden = false; msg.textContent = text; }
+  else { msg.hidden = true; msg.textContent = ""; }
+}
+function bindInquiry(){
+  var form = $("inquiryForm");
+  if(!form) return;
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = trimVal("inqName");
+    var req = trimVal("inqReq");
+    if(!name || !req){
+      var miss = !name && !req
+        ? "Please enter your name and requirement."
+        : (!name ? "Please enter your name." : "Please describe your requirement.");
+      showInquiryMsg(miss);
+      return;
+    }
+    showInquiryMsg("");
+    openExternal(wa(inquiryMessage()));
+  });
+}
+function svcStep(){
+  var track = $("svcTrack");
+  var card = track && track.querySelector ? track.querySelector(".svc-card") : null;
+  if(!track || !card) return 280;
+  var style = window.getComputedStyle ? window.getComputedStyle(track) : null;
+  var gap = 14;
+  if(style){
+    var raw = style.columnGap || style.gap || "14";
+    gap = parseFloat(raw) || 14;
+  }
+  return card.offsetWidth + gap;
+}
+function syncSvcNav(){
+  var track = $("svcTrack");
+  var prev = $("svcPrev");
+  var next = $("svcNext");
+  if(!track || !prev || !next) return;
+  var max = track.scrollWidth - track.clientWidth - 2;
+  prev.disabled = track.scrollLeft <= 2;
+  next.disabled = track.scrollLeft >= max;
+}
+function bindServicesSlider(){
+  var track = $("svcTrack");
+  var prev = $("svcPrev");
+  var next = $("svcNext");
+  if(!track || !prev || !next) return;
+  prev.addEventListener("click", function(){
+    track.scrollLeft = Math.max(0, track.scrollLeft - svcStep());
+    syncSvcNav();
+  });
+  next.addEventListener("click", function(){
+    track.scrollLeft = track.scrollLeft + svcStep();
+    syncSvcNav();
+  });
+  track.addEventListener("scroll", syncSvcNav);
+  if(window.addEventListener) window.addEventListener("resize", syncSvcNav);
+  syncSvcNav();
+}
+
 function renderAll(){
   applySettings();
   rebuildIndex();
@@ -754,6 +837,8 @@ function renderAll(){
 }
 
 applySettings();
+bindInquiry();
+bindServicesSlider();
 $("count").textContent = "Loading products…";
 loadLive(function(err){
   if(err) PRODUCTS = STATIC_PRODUCTS.slice();

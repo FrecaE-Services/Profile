@@ -25,6 +25,7 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#shop">Shop</a>
+      <a href="#services">Services</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -74,6 +75,80 @@
         <p>Try another word, or tell us what you need on WhatsApp and we will help.</p>
         <a class="btn btn-wa" id="emptyWa" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a>
       </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head svc-head">
+        <h2>Our Services.</h2>
+        <p>A practical layout needs more than shelves. We help shape the complete working environment at a fee.</p>
+      </div>
+    </div>
+    <div class="svc-slider">
+      <div class="svc-track" id="svcTrack" tabindex="0" aria-label="Services">
+        <article class="svc-card">
+          <span class="svc-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M5 7h14M5 12h14M5 17h14"/></svg>
+          </span>
+          <h3>Shelf Installations</h3>
+          <p>On-site assembly and installation for a neat, efficient layout.</p>
+        </article>
+        <article class="svc-card">
+          <span class="svc-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9.5Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M9 21v-7h6v7"/></svg>
+          </span>
+          <h3>Supermarket Interior Planning</h3>
+          <p>Retail floor layouts that consider customer movement, display and restocking.</p>
+        </article>
+        <article class="svc-card">
+          <span class="svc-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28"><rect x="4" y="4" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          </span>
+          <h3>Warehouse Planning</h3>
+          <p>Storage layouts planned around easy access, capacity and operational movement.</p>
+        </article>
+        <article class="svc-card">
+          <span class="svc-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 7h11v10H3zM14 10h4.2L21 13.2V17h-7"/><circle cx="7" cy="18.2" r="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="18.2" r="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          </span>
+          <h3>Transportation</h3>
+          <p>Coordinated delivery of your selected fixtures to your project location.</p>
+        </article>
+      </div>
+      <div class="svc-nav">
+        <button type="button" class="svc-btn" id="svcPrev" aria-label="Previous service">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M15.4 5.4 8.8 12l6.6 6.6-1.4 1.4L6 12l8-8z"/></svg>
+        </button>
+        <button type="button" class="svc-btn" id="svcNext" aria-label="Next service">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="m8.6 5.4 1.4-1.4 8 8-8 8-1.4-1.4L15.2 12z"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="inquiry" id="inquiry">
+    <div class="wrap">
+      <form class="inq-card" id="inquiryForm" novalidate>
+        <div class="inq-field">
+          <label for="inqName">Name</label>
+          <input id="inqName" name="name" type="text" placeholder="Your name" autocomplete="name">
+        </div>
+        <div class="inq-field">
+          <label for="inqBiz">Business Type</label>
+          <input id="inqBiz" name="business" type="text" placeholder="e.g. Supermarket, shop, warehouse" autocomplete="organization">
+        </div>
+        <div class="inq-field">
+          <label for="inqLoc">Location</label>
+          <input id="inqLoc" name="location" type="text" placeholder="e.g. Kampala, Lira, Entebbe" autocomplete="address-level2">
+        </div>
+        <div class="inq-field">
+          <label for="inqReq">Requirement</label>
+          <textarea id="inqReq" name="requirement" rows="3" placeholder="e.g. supermarket shelves, storage racks or lockers."></textarea>
+        </div>
+        <p class="inq-msg" id="inqMsg" hidden></p>
+        <button class="btn btn-inq" type="submit">Submit Inquiry</button>
+      </form>
     </div>
   </section>
 
