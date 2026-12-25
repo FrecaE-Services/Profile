@@ -476,34 +476,132 @@ function applySettings(){
     an.textContent = show ? String(SETTINGS.announcement).trim() : "";
   }
 }
-function timed(promise, ms){
-  return Promise.race([
-    promise,
-    new Promise(function(_, rej){ setTimeout(function(){ rej(new Error("timeout")); }, ms||8000); })
-  ]);
-}
-async function loadLive(){
-  var cfg = window.ROSS_CONFIG || {};
-  if(!window.supabase || !cfg.SUPABASE_URL || !cfg.SUPABASE_KEY) throw new Error("offline");
-  var sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_KEY);
-  var prodQ = sb.from("ross_products").select("*").eq("is_active", true).order("sort_order", {ascending:true}).order("created_at", {ascending:true});
-  var setQ = sb.from("ross_store_settings").select("*").eq("id", 1).maybeSingle();
-  var results = await timed(Promise.all([prodQ, setQ]), 8000);
-  var prodRes = results[0], setRes = results[1];
-  if(prodRes.error) throw prodRes.error;
-  if(!Array.isArray(prodRes.data)) throw new Error("bad products");
-  PRODUCTS = prodRes.data.map(fromRow);
-  if(!setRes.error && setRes.data){
-    SETTINGS = {
-      store_name: setRes.data.store_name || SETTINGS.store_name,
-      whatsapp: setRes.data.whatsapp || SETTINGS.whatsapp,
-      phone_display: setRes.data.phone_display || SETTINGS.phone_display,
-      location: setRes.data.location || SETTINGS.location,
-      business_hours: setRes.data.business_hours || SETTINGS.business_hours,
-      announcement: setRes.data.announcement || "",
-      announcement_active: !!setRes.data.announcement_active
-    };
+function closestEl(el, sel){
+  if(!el) return null;
+  if(el.closest) return el.closest(sel);
+  var node = el;
+  while(node && node.nodeType === 1){
+    if(sel.charAt(0) === "." ){
+      if((" " + (node.className || "") + " ").indexOf(" " + sel.slice(1) + " ") > -1) return node;
+    } else if(sel.charAt(0) === "["){
+      var attr = sel.slice(1, -1);
+      if(node.getAttribute && node.getAttribute(attr) != null) return node;
+    } else if(String(node.tagName || "").toLowerCase() === sel.toLowerCase()){
+      return node;
+    }
+    node = node.parentNode;
   }
+  return null;
+}
+function restUrl(path){
+  var cfg = window.ROSS_CONFIG || {};
+  return String(cfg.SUPABASE_URL || "").replace(/\/$/, "") + "/rest/v1/" + path;
+}
+function applyLiveSettings(row){
+  if(!row) return;
+  SETTINGS = {
+    store_name: row.store_name || SETTINGS.store_name,
+    whatsapp: row.whatsapp || SETTINGS.whatsapp,
+    phone_display: row.phone_display || SETTINGS.phone_display,
+    location: row.location || SETTINGS.location,
+    business_hours: row.business_hours || SETTINGS.business_hours,
+    announcement: row.announcement || "",
+    announcement_active: !!row.announcement_active
+  };
+}
+function getJSON(url, timeoutMs, done){
+  var cfg = window.ROSS_CONFIG || {};
+  var key = cfg.SUPABASE_KEY || "";
+  var finished = false;
+  var timer = null;
+  var xhr = null;
+  function finish(err, data){
+    if(finished) return;
+    finished = true;
+    if(timer) clearTimeout(timer);
+    if(err && xhr){ try { xhr.abort(); } catch(e){} }
+    done(err, data);
+  }
+  function parseBody(status, text){
+    if(status < 200 || status >= 300){
+      finish(new Error("http " + status));
+      return;
+    }
+    try { finish(null, JSON.parse(text || "null")); }
+    catch(e){ finish(e); }
+  }
+  timer = setTimeout(function(){ finish(new Error("timeout")); }, timeoutMs || 20000);
+  if(window.XMLHttpRequest){
+    try {
+      xhr = new XMLHttpRequest();
+      xhr.open("GET", url, true);
+      xhr.setRequestHeader("apikey", key);
+      xhr.setRequestHeader("Authorization", "Bearer " + key);
+      xhr.setRequestHeader("Accept", "application/json");
+      xhr.onreadystatechange = function(){
+        if(xhr.readyState !== 4 || finished) return;
+        if(!xhr.status){ finish(new Error("network")); return; }
+        parseBody(xhr.status, xhr.responseText);
+      };
+      xhr.onerror = function(){ finish(new Error("network")); };
+      xhr.ontimeout = function(){ finish(new Error("timeout")); };
+      xhr.timeout = timeoutMs || 20000;
+      xhr.send(null);
+    } catch(e){ finish(e); }
+    return;
+  }
+  if(window.fetch){
+    var opts = {
+      method: "GET",
+      headers: {
+        apikey: key,
+        Authorization: "Bearer " + key,
+        Accept: "application/json"
+      }
+    };
+    fetch(url, opts).then(function(res){
+      return res.text().then(function(text){ parseBody(res.status, text); });
+    }).catch(function(err){ finish(err || new Error("network")); });
+    return;
+  }
+  finish(new Error("offline"));
+}
+function getJSONRetry(url, timeoutMs, attempts, done){
+  getJSON(url, timeoutMs, function(err, data){
+    if(!err){ done(null, data); return; }
+    if(attempts <= 1){ done(err); return; }
+    setTimeout(function(){ getJSONRetry(url, timeoutMs, attempts - 1, done); }, 700);
+  });
+}
+function loadLive(done){
+  var cfg = window.ROSS_CONFIG || {};
+  if(!cfg.SUPABASE_URL || !cfg.SUPABASE_KEY){ done(new Error("offline")); return; }
+  var left = 2;
+  var prodErr = null;
+  var prodData = null;
+  var setRows = null;
+  function step(){
+    left -= 1;
+    if(left > 0) return;
+    if(prodErr){ done(prodErr); return; }
+    if(!Array.isArray(prodData)){ done(new Error("bad products")); return; }
+    PRODUCTS = prodData.map(fromRow);
+    if(Array.isArray(setRows) && setRows.length) applyLiveSettings(setRows[0]);
+    else if(setRows && typeof setRows === "object" && !Array.isArray(setRows)) applyLiveSettings(setRows);
+    done(null);
+  }
+  getJSONRetry(
+    restUrl("ross_products?select=*&is_active=eq.true&order=sort_order.asc,created_at.asc"),
+    20000,
+    3,
+    function(err, data){ prodErr = err; prodData = data; step(); }
+  );
+  getJSONRetry(
+    restUrl("ross_store_settings?select=*&id=eq.1"),
+    20000,
+    3,
+    function(err, data){ if(!err) setRows = data; step(); }
+  );
 }
 
 /* chips */
@@ -513,7 +611,7 @@ function renderChips(){
   }).join("");
 }
 $("chips").addEventListener("click",function(e){
-  var b=e.target.closest(".chip"); if(!b) return;
+  var b=closestEl(e.target, ".chip"); if(!b) return;
   state.cat=b.getAttribute("data-cat"); renderChips(); renderGrid();
 });
 $("q").addEventListener("input",function(e){ state.q=e.target.value.trim().toLowerCase(); renderGrid(); });
@@ -552,9 +650,9 @@ function renderGrid(){
   }).join("");
 }
 $("grid").addEventListener("click",function(e){
-  var o=e.target.closest("[data-open]");
+  var o=closestEl(e.target, "[data-open]");
   if(o){ e.preventDefault(); openProduct(o.getAttribute("data-open")); return; }
-  var a=e.target.closest("[data-add]");
+  var a=closestEl(e.target, "[data-add]");
   if(a){ addToCart(a.getAttribute("data-add"),1); }
 });
 
@@ -593,7 +691,7 @@ function syncDetail(){
   $("pPlus").disabled = !inStock(p);
 }
 $("gThumbs").addEventListener("click",function(e){
-  var b=e.target.closest("button"); if(!b) return;
+  var b=closestEl(e.target, "button"); if(!b) return;
   var i=+b.getAttribute("data-img"); $("gMain").src=imgSrc(state.cur.images[i]);
   [].forEach.call($("gThumbs").children,function(c,j){ c.classList.toggle("on",j===i); });
 });
@@ -632,7 +730,7 @@ function renderCart(){
   $("cSend").href=wa(msg);
 }
 $("cBody").addEventListener("click",function(e){
-  var t=e.target.closest("button"); if(!t) return;
+  var t=closestEl(e.target, "button"); if(!t) return;
   var id;
   if((id=t.getAttribute("data-inc"))){ state.cart[id]=Math.min(99,state.cart[id]+1); }
   else if((id=t.getAttribute("data-dec"))){ state.cart[id]=state.cart[id]-1; if(state.cart[id]<1) delete state.cart[id]; }
@@ -655,10 +753,10 @@ function renderAll(){
   renderCart();
 }
 
+applySettings();
 $("count").textContent = "Loading products…";
-renderAll();
-loadLive().then(function(){ renderAll(); }).catch(function(){
-  PRODUCTS = STATIC_PRODUCTS.slice();
+loadLive(function(err){
+  if(err) PRODUCTS = STATIC_PRODUCTS.slice();
   renderAll();
 });
 })();
