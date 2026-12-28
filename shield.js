@@ -747,6 +747,17 @@
       "tier": "ecommerce",
       "persist_viewing": true,
       "calm_sample_end": true
+    },
+    "kambata": {
+      "name": "Kambata",
+      "status": "showcase",
+      "paid_percent": 0,
+      "unlock_stage": 0,
+      "created_at": "2026-12-28T10:41:00Z",
+      "owner_wa": "256771703575",
+      "tier": "ecommerce",
+      "persist_viewing": true,
+      "calm_sample_end": true
     }
   }
 };
