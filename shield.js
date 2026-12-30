@@ -770,6 +770,17 @@
       "persist_viewing": true,
       "calm_sample_end": true
     },
+    "friendly-interior-furniture": {
+      "name": "Friendly Interior Furniture",
+      "status": "showcase",
+      "paid_percent": 0,
+      "unlock_stage": 0,
+      "created_at": "2026-12-28T12:51:00Z",
+      "owner_wa": "256706648102",
+      "tier": "ecommerce",
+      "persist_viewing": true,
+      "calm_sample_end": true
+    },
     "naomi-kawede": {
       "name": "Naomi's Wellness & Beauty",
       "status": "showcase",
